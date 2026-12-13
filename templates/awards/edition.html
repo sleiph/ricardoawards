@@ -10,19 +10,17 @@
 <nav class="category-nav" aria-label="Categorias">
   {% for category in categories %}<a href="#category-{{ category.pk }}">{{ category.name }}</a>{% endfor %}
 </nav>
+<div class="reveal-controls">
+  <button class="hide-all-button" id="hide-all-winners" type="button" hidden>Esconder todos os vencedores</button>
+</div>
 {% for category in categories %}
-  <section class="category-section{% if category.revealed %} revealed{% endif %}" id="category-{{ category.pk }}">
+  <section class="category-section" id="category-{{ category.pk }}">
     <div class="category-heading">
       <div><p class="eyebrow">{{ category.get_kind_display }} · {{ forloop.counter|stringformat:"02d" }}</p><h2>{{ category.name }}</h2></div>
       <div class="category-actions">
         <span class="category-count">{{ category.nominees|length|stringformat:"02d" }}</span>
-        {% if category.revealed %}
-          <span class="winner-revealed">VENCEDOR REVELADO</span>
-        {% elif category.winner_defined %}
-          <form method="post" action="{% url 'edition' edition.year %}#category-{{ category.pk }}">
-            {% csrf_token %}
-            <button class="reveal-button" type="submit" name="reveal_winner" value="{{ category.pk }}">Revelar vencedor <span aria-hidden="true">↗</span></button>
-          </form>
+        {% if category.winner_defined %}
+          <button class="reveal-button" type="button" data-reveal-winner="category-{{ category.pk }}">Revelar vencedor <span aria-hidden="true">↗</span></button>
         {% else %}
           <span class="winner-pending">Vencedor não cadastrado</span>
         {% endif %}
@@ -30,10 +28,10 @@
     </div>
     <div class="nominee-grid">
       {% for entry in category.nominees %}
-        <article class="nominee-card{% if entry.image %} has-image{% endif %}{% if category.revealed and entry.is_winner %} winner{% endif %}"
+        <article class="nominee-card{% if entry.image %} has-image{% endif %}{% if entry.is_winner %} is-winner{% endif %}"
           {% if entry.image %}style="--card-image: url('{{ entry.image.url|escape }}')"{% endif %}>
           <span class="nominee-number">{{ entry.position|stringformat:"02d" }}</span>
-          {% if category.revealed and entry.is_winner %}<span class="winner-label">VENCEDOR</span>{% endif %}
+          {% if entry.is_winner %}<span class="winner-label" hidden>VENCEDOR</span>{% endif %}
           <div class="nominee-copy"><h3>{{ entry.name }}</h3>{% if entry.subtitle %}<p>{{ entry.subtitle }}</p>{% endif %}{% if entry.description %}<p>{{ entry.description }}</p>{% endif %}</div>
         </article>
       {% empty %}
