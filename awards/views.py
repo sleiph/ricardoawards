@@ -23,15 +23,17 @@ def edition(request, year):
                 entries__is_winner=True,
             ).exists()
             if has_winner:
-                request.session["revealed_winner_category"] = int(requested_reveal)
+                revealed_categories = set(request.session.get("revealed_winner_categories", []))
+                revealed_categories.add(int(requested_reveal))
+                request.session["revealed_winner_categories"] = sorted(revealed_categories)
                 return redirect(f"{selected_edition.get_absolute_url()}#category-{requested_reveal}")
         return redirect(selected_edition.get_absolute_url())
 
-    requested_reveal = request.session.pop("revealed_winner_category", None)
+    revealed_categories = set(request.session.get("revealed_winner_categories", []))
     for category in categories:
         entries = list(category.entries.all())
         category.nominees = [entry for entry in entries if entry.entry_type == "nominee"]
         category.honorable_mentions = [entry for entry in entries if entry.entry_type == "honorable"]
         category.winner_defined = any(entry.is_winner for entry in category.nominees)
-        category.revealed = category.winner_defined and requested_reveal == category.pk
+        category.revealed = category.winner_defined and category.pk in revealed_categories
     return render(request, "awards/edition.html", {"edition": selected_edition, "categories": categories})

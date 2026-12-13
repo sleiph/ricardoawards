@@ -1,6 +1,6 @@
 # Ricardo Awards
 
-Aplicação Django para criar edições anuais de premiações, organizar categorias, indicar até cinco itens por categoria, adicionar menções honrosas, escolher vencedores e exibir imagens de fundo.
+Aplicação Django pra criar edições anuais de premiações, organizar categorias, indicar até cinco itens por categoria, adicionar menções honrosas, escolher vencedores e exibir imagens de fundo.
 
 ## Requisitos
 
