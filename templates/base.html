@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>{% block title %}Ricardo Awards{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'awards/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="{% url 'home' %}">RA<span>•</span></a>
+    <span class="header-note">arquivo anual de coisas boas e ruins</span>
+    <a class="admin-link" href="/admin/">Admin ↗</a>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span>RICARDO AWARDS</span><span>feito para lembrar do ano</span></footer>
+</body>
+</html>

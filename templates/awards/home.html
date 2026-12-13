@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Ricardo Awards{% endblock %}
+{% block content %}
+<section class="hero home-hero">
+  <p class="eyebrow">UM REGISTRO PESSOAL · ANUAL</p>
+  <h1>Ricardo<br><span>Awards</span></h1>
+  <p class="hero-copy">As melhores, as piores e as coisas que ficaram do ano.</p>
+</section>
+<section class="edition-list" aria-labelledby="editions-title">
+  <div class="section-heading"><p class="eyebrow">ANOS PUBLICADOS</p><h2 id="editions-title">Escolha uma edição</h2></div>
+  {% for edition in editions %}
+    <a class="edition-link" href="{{ edition.get_absolute_url }}">
+      <span class="edition-year">{{ edition.year }}</span>
+      <span class="edition-name">{{ edition.title|default:"Ricardo Awards" }}</span>
+      <span class="edition-arrow">↗</span>
+    </a>
+  {% empty %}
+    <div class="empty-state"><span class="empty-mark">01—05</span><p>A primeira edição ainda está sendo preparada.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

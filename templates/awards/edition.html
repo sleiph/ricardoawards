@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ edition }} · Ricardo Awards{% endblock %}
+{% block content %}
+<section class="edition-hero">
+  <a class="back-link" href="{% url 'home' %}">← Todas as edições</a>
+  <p class="eyebrow">A RETROSPECTIVA DE</p>
+  <h1>{{ edition.year }}</h1>
+  {% if edition.title %}<p class="edition-intro">{{ edition.title }}</p>{% endif %}
+</section>
+<nav class="category-nav" aria-label="Categorias">
+  {% for category in categories %}<a href="#category-{{ category.pk }}">{{ category.name }}</a>{% endfor %}
+</nav>
+{% for category in categories %}
+  <section class="category-section" id="category-{{ category.pk }}">
+    <div class="category-heading">
+      <div><p class="eyebrow">{{ category.get_kind_display }} · {{ forloop.counter|stringformat:"02d" }}</p><h2>{{ category.name }}</h2></div>
+      <span class="category-count">{{ category.nominees|length|stringformat:"02d" }}</span>
+    </div>
+    <div class="nominee-grid">
+      {% for entry in category.nominees %}
+        <article class="nominee-card{% if entry.is_winner %} winner{% endif %}{% if entry.image %} has-image{% endif %}"
+          {% if entry.image %}style="--card-image: url('{{ entry.image.url|escape }}')"{% endif %}>
+          <span class="nominee-number">{{ entry.position|stringformat:"02d" }}</span>
+          {% if entry.is_winner %}<span class="winner-label">VENCEDOR</span>{% endif %}
+          <div class="nominee-copy"><h3>{{ entry.name }}</h3>{% if entry.subtitle %}<p>{{ entry.subtitle }}</p>{% endif %}{% if entry.description %}<p>{{ entry.description }}</p>{% endif %}</div>
+        </article>
+      {% empty %}
+        <p class="category-empty">Os indicados desta categoria ainda não foram adicionados.</p>
+      {% endfor %}
+    </div>
+    {% if category.honorable_mentions %}
+      <div class="honorable-list"><p class="eyebrow">MENÇÕES HONROSAS</p>
+        {% for entry in category.honorable_mentions %}
+          <div class="honorable-item"><span>✳</span><strong>{{ entry.name }}</strong>{% if entry.subtitle %}<span>{{ entry.subtitle }}</span>{% endif %}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% empty %}
+  <div class="empty-state"><span class="empty-mark">01—05</span><p>Esta edição ainda não tem categorias.</p></div>
+{% endfor %}
+{% endblock %}
