@@ -50,6 +50,7 @@ class Nominee(models.Model):
     class EntryType(models.TextChoices):
         NOMINEE = "nominee", "Indicado"
         HONORABLE = "honorable", "Menção honrosa"
+        LEFT_RANKING = "left_ranking", "Saiu do ranking"
 
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="entries", verbose_name="categoria")
     name = models.CharField("nome", max_length=180)
@@ -59,6 +60,7 @@ class Nominee(models.Model):
     entry_type = models.CharField("tipo de entrada", max_length=12, choices=EntryType.choices, default=EntryType.NOMINEE)
     position = models.PositiveSmallIntegerField("ordem", default=1, validators=[MinValueValidator(1)])
     is_winner = models.BooleanField("vencedor", default=False)
+    left_ranking_at = models.DateField("data em que saiu do ranking", blank=True, null=True)
 
     class Meta:
         ordering = ["entry_type", "position", "name"]
@@ -81,7 +83,7 @@ class Nominee(models.Model):
                 name="one_winner_per_category",
             ),
             models.CheckConstraint(
-                condition=Q(position__lte=5) | Q(entry_type="honorable"),
+                condition=Q(position__lte=5) | ~Q(entry_type="nominee"),
                 name="nominee_position_max_five",
             ),
         ]
@@ -89,7 +91,7 @@ class Nominee(models.Model):
     def clean(self):
         super().clean()
         if self.is_winner and self.entry_type != self.EntryType.NOMINEE:
-            raise ValidationError({"is_winner": "Uma menção honrosa não pode ser marcada como vencedora."})
+            raise ValidationError({"is_winner": "Só um indicado pode ser marcado como vencedor."})
         if self.entry_type == self.EntryType.NOMINEE and self.position > 5:
             raise ValidationError({"position": "Uma categoria pode ter até cinco indicados."})
         if self.pk and self.entry_type == self.EntryType.NOMINEE:

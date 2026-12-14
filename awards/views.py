@@ -18,5 +18,6 @@ def edition(request, year):
         entries = list(category.entries.all())
         category.nominees = [entry for entry in entries if entry.entry_type == "nominee"]
         category.honorable_mentions = [entry for entry in entries if entry.entry_type == "honorable"]
+        category.left_ranking_entries = [entry for entry in entries if entry.entry_type == "left_ranking"]
         category.winner_defined = any(entry.is_winner for entry in category.nominees)
     return render(request, "awards/edition.html", {"edition": selected_edition, "categories": categories})
