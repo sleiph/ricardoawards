@@ -33,5 +33,6 @@ As credenciais S3 têm acesso amplo ao Storage; mantenha-as apenas no servidor e
 
 ## Fazer
 
-- função pra migrar as categorias de um ano pra outro
+- função de migrar as categorias de um ano pra outro
+- função de trocar a ordem de duas categorias/indicados
 - passar o controle de quais são indicados e quais são menções honrosas pra ordem, não uma coluna separada, os 5 primeiros são indicados, e os próximos 5 menções honrosas.
