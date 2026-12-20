@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Início</a> &rsaquo;
+  <a href="{% url 'admin:awards_edition_changelist' %}">Edições</a> &rsaquo;
+  Copiar categorias
+</div>
+{% endblock %}
+
+{% block content %}
+<p>
+  Copiar as <strong>{{ category_count }}</strong> categoria(s) de <strong>{{ source }}</strong>.
+  Indicados e menções honrosas não são copiados. Se a edição de destino não existir, ela será criada;
+  categorias com o mesmo nome no destino são ignoradas.
+</p>
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="copy_categories">
+  <input type="hidden" name="apply" value="1">
+  <input type="hidden" name="{{ action_checkbox_name }}" value="{{ source.pk }}">
+  {{ form.as_p }}
+  <input type="submit" class="default" value="Copiar categorias">
+  <a href="{% url 'admin:awards_edition_changelist' %}" class="button cancel-link">Cancelar</a>
+</form>
+{% endblock %}

@@ -2,10 +2,12 @@
 
 Aplicação Django pra criar edições anuais de premiações, organizar categorias, indicar até cinco itens por categoria, adicionar menções honrosas, escolher vencedores e exibir imagens de fundo.
 
+
 ## Requisitos
 
 - Python 3.10+
 - pip
+
 
 ## Rodar localmente
 
@@ -21,6 +23,7 @@ python manage.py runserver
 
 Abra `http://127.0.0.1:8000/` para a página pública e `http://127.0.0.1:8000/admin/` para cadastrar o conteúdo. O SQLite e o armazenamento local de imagens são usados por padrão.
 
+
 ## Supabase
 
 1. Crie um projeto Supabase e copie a URL de conexão do Postgres para `DATABASE_URL`.
@@ -31,8 +34,9 @@ Abra `http://127.0.0.1:8000/` para a página pública e `http://127.0.0.1:8000/a
 
 As credenciais S3 têm acesso amplo ao Storage; mantenha-as apenas no servidor e fora do repositório.
 
+
 ## Fazer
 
-- função de migrar as categorias de um ano pra outro
 - função de trocar a ordem de duas categorias/indicados
 - passar o controle de quais são indicados e quais são menções honrosas pra ordem, não uma coluna separada, os 5 primeiros são indicados, e os próximos 5 menções honrosas.
+- player nas categorias de música
