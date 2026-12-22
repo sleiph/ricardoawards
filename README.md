@@ -21,6 +21,8 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
+Para escolher a porta, defina `PORT` no `.env` (ex.: `PORT=9000`) ou passe na hora: `python manage.py runserver 9000`.
+
 Abra `http://127.0.0.1:8000/` para a página pública e `http://127.0.0.1:8000/admin/` para cadastrar o conteúdo. O SQLite e o armazenamento local de imagens são usados por padrão.
 
 
