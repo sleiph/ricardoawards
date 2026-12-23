@@ -42,5 +42,5 @@ As credenciais S3 têm acesso amplo ao Storage; mantenha-as apenas no servidor e
 - função de trocar a ordem de duas categorias/indicados
 - passar o controle de quais são indicados e quais são menções honrosas pra ordem, não uma coluna separada, os 5 primeiros são indicados, e os próximos 5 menções honrosas.
 - player nas categorias de música e vídeo, ou links onde fizer sentido
-- adicionar informação de quando o indicado foi adicionado
 - poder usar imagens de outros indicados pra reaproveitar
+- adicionar uma descrição da categoria antes dos candidatos

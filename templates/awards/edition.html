@@ -32,7 +32,7 @@
           {% if entry.image %}style="--card-image: url('{{ entry.image.url|escape }}')"{% endif %}>
           <span class="nominee-number">{{ entry.position|stringformat:"02d" }}</span>
           {% if entry.is_winner %}<span class="winner-label" hidden>VENCEDOR</span>{% endif %}
-          <div class="nominee-copy"><h3>{{ entry.name }}</h3>{% if entry.subtitle %}<p>{{ entry.subtitle }}</p>{% endif %}{% if entry.description %}<p>{{ entry.description }}</p>{% endif %}</div>
+          <div class="nominee-copy"><h3>{{ entry.name }}</h3>{% if entry.subtitle %}<p>{{ entry.subtitle }}</p>{% endif %}{% if entry.description %}<p>{{ entry.description }}</p>{% endif %}{% if entry.added_at %}<p class="nominee-added">Adicionado em {{ entry.added_at|date:"F/Y"|lower }}</p>{% endif %}</div>
         </article>
       {% empty %}
         <p class="category-empty">Os indicados desta categoria ainda não foram adicionados.</p>

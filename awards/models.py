@@ -60,6 +60,7 @@ class Nominee(models.Model):
     entry_type = models.CharField("tipo de entrada", max_length=12, choices=EntryType.choices, default=EntryType.NOMINEE)
     position = models.PositiveSmallIntegerField("ordem", default=1, validators=[MinValueValidator(1)])
     is_winner = models.BooleanField("vencedor", default=False)
+    added_at = models.DateField("data em que foi adicionado", blank=True, null=True)
     left_ranking_at = models.DateField("data em que saiu do ranking", blank=True, null=True)
 
     class Meta:

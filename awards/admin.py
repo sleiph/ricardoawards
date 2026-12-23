@@ -15,7 +15,7 @@ class CopyCategoriesForm(forms.Form):
 class NomineeInline(admin.TabularInline):
     model = Nominee
     extra = 0
-    fields = ("position", "entry_type", "name", "subtitle", "description", "left_ranking_at", "image", "is_winner")
+    fields = ("position", "entry_type", "name", "subtitle", "description", "added_at", "left_ranking_at", "image", "is_winner")
     ordering = ("entry_type", "position")
 
 
